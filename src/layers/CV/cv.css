@@ -1,0 +1,12 @@
+.cv-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 72px) clamp(20px, 5vw, 40px) 60px;
+}
+
+.image {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 30px 60px -35px rgba(14, 15, 19, .3);
+}

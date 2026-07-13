@@ -1,0 +1,42 @@
+.container-details {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px clamp(20px, 5vw, 72px) 80px;
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  margin: clamp(40px, 6vw, 80px) 0;
+}
+
+.row-reverse {
+  flex-direction: row-reverse;
+}
+
+.project-image {
+  width: 45%;
+  height: auto;
+  border-radius: 18px;
+  box-shadow: 0 30px 60px -35px rgba(14, 15, 19, .3);
+}
+
+.project-description {
+  width: 55%;
+  max-width: 600px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+@media screen and (max-width: 768px) {
+  .detail-row,
+  .row-reverse {
+    flex-direction: column;
+  }
+  .project-image,
+  .project-description {
+    width: 100%;
+  }
+}

@@ -1,0 +1,51 @@
+/* Le curseur natif n'est masqué que si le custom cursor est actif (pointer fin) */
+body.has-custom-cursor,
+body.has-custom-cursor a,
+body.has-custom-cursor button {
+  cursor: none;
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform;
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2E4BFF;
+}
+
+.cursor-ring {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(46, 75, 255, 0.5);
+  transition: width .25s ease, height .25s ease, background .25s ease, border-color .25s ease;
+}
+
+.cursor-ring.is-hovering {
+  width: 64px;
+  height: 64px;
+  background: rgba(46, 75, 255, 0.1);
+  border-color: rgba(46, 75, 255, 0.7);
+}
+
+.cursor-ring.is-clicking {
+  width: 32px;
+  height: 32px;
+  background: rgba(46, 75, 255, 0.2);
+}
+
+@media (max-width: 900px) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+}

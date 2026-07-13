@@ -1,0 +1,22 @@
+.section-intro {
+  max-width: 300px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.container-card {
+  display: flex;
+  perspective: 1200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+@media screen and (max-width: 640px) {
+  .container-card {
+    width: 100%;
+  }
+}

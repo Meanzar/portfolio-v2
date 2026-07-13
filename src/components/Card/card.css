@@ -1,0 +1,136 @@
+.card {
+  display: flex;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px -30px rgba(14, 15, 19, .25);
+  transition: box-shadow .4s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+  color: var(--ink);
+}
+
+.card:hover {
+  box-shadow: 0 30px 60px -30px rgba(46, 75, 255, .4);
+}
+
+.card-media {
+  position: relative;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.card-chrome {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  background: #F1F2F6;
+  border-bottom: 1px solid #E6E8EE;
+}
+
+.dot {
+  margin-right: 10px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.dot-red { background: #FF5F57; }
+.dot-yellow { background: #FEBC2E; }
+.dot-green { background: #28C840; }
+
+.card-media img.card-image {
+  display: block;
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+
+.card:hover .card-media img.card-image {
+  transform: scale(1.05);
+}
+
+.card-glare {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255, 255, 255, .35), transparent 45%);
+  opacity: 0;
+  transition: opacity .3s ease;
+  pointer-events: none;
+}
+
+.card:hover .card-glare {
+  opacity: 1;
+}
+
+.card-body {
+  padding: 20px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.container-tag {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  padding: 5px 12px;
+  background: var(--accent-soft);
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.card-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.description {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  flex: 1;
+}
+
+.card-link {
+  margin-top: 4px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+  transition: color .2s ease, gap .2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card:hover .card-link {
+  color: var(--accent);
+  gap: 10px;
+}
+
+@media screen and (max-width: 640px) {
+  .card {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .card-media img.card-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+}
