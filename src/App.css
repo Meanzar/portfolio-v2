@@ -46,10 +46,10 @@
 }
 
 .container-projects {
-  max-width: 1000px;
+  max-width: 1500px;
   display:flex;
-  justify-content: center;
-  align-items: center;
+  justify-content: space-around;
+  align-items: space-around;
   flex-wrap: wrap;
   gap: 20px;
   padding: 20px;

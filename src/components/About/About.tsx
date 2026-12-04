@@ -1,27 +1,98 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import profil from '../../assets/romain.jpg';
 
 import { gsap } from 'gsap';
 
 import './about.css';
 
-function Word({ children, accent = false }) {
+type WordProps = { children: React.ReactNode; accent?: boolean };
+
+declare global {
+  namespace JSX {
+    interface IntrinsicElements {
+      div: any;
+      a: any;
+      span: any;
+      header: any;
+      img: any;
+      h1: any;
+      br: any;
+      p: any;
+      strong: any;
+    }
+  }
+}
+
+function Word({ children, accent = false }: WordProps) {
   return (
     <span className="word-mask">
       <span className={`word-inner${accent ? ' accent' : ''}`}>{children}</span>
     </span>
   );
 }
+function Words({ text, accentFrom = Infinity }) {
+  return text.split(' ').map((w, i) => (
+    <React.Fragment key={i}>
+      <Word accent={i >= accentFrom}>{w}</Word>{' '}
+    </React.Fragment>
+  ));
+}
 
-export default function About() {
-  const heroRef = useRef(null);
+
+const VERTICAL_RANGE = [4, 92]; 
+const HORIZONTAL_OFFSET_RANGE = [4, 12.5]; 
+const ANIM_DURATION_RANGE = [3, 5.6];
+const SLOT_MARGIN_RATIO = 0.18; 
+
+const randomBetween = (min, max) => Math.random() * (max - min) + min;
+
+function buildChipLayouts(chips) {
+  const sides = { left: [], right: [] };
+  chips.forEach((_, i) => {
+    sides[i % 2 === 0 ? 'left' : 'right'].push(i);
+  });
+
+  const layouts = new Array(chips.length);
+  const [rangeStart, rangeEnd] = VERTICAL_RANGE;
+
+  Object.entries(sides).forEach(([side, indices]) => {
+    const slotHeight = (rangeEnd - rangeStart) / indices.length;
+    const margin = slotHeight * SLOT_MARGIN_RATIO;
+
+    indices.forEach((chipIndex, slot) => {
+      const slotStart = rangeStart + slot * slotHeight;
+      const top = randomBetween(slotStart + margin, slotStart + slotHeight - margin);
+
+      layouts[chipIndex] = {
+        top: `${top.toFixed(1)}%`,
+        [side]: `-${randomBetween(...HORIZONTAL_OFFSET_RANGE).toFixed(1)}%`,
+        anim: Math.random() < 0.5 ? 'floaty' : 'floaty2',
+        duration: `${randomBetween(...ANIM_DURATION_RANGE).toFixed(1)}s`,
+      };
+    });
+  });
+
+  return layouts;
+}
+
+const TECH_CHIPS = [
+  { icon: '⚛', label: 'React' },
+  { icon: '▲', label: 'Next.js' },
+  { icon: '🍃', label: 'Mongodb' },
+  { icon: '☁️', label: 'AWS Cloud' },
+  { icon: '🚀', label: 'Postman' },
+  { icon: '🖊', label: 'TypeScript' },
+];
+
+export default function About(): JSX.Element {
+  const heroRef = useRef<HTMLDivElement | null>(null);
+  const chipLayouts = useMemo(() => buildChipLayouts(TECH_CHIPS), []);
 
   useEffect(() => {
     const hero = heroRef.current;
     const glow = hero.querySelector('.hero-glow');
 
-    // Le halo bleu suit légèrement le curseur dans le Hero.
     const onMove = (e) => {
       const r = hero.getBoundingClientRect();
       const x = e.clientX - r.left;
@@ -56,7 +127,6 @@ export default function About() {
     <header id="about" className="hero" ref={heroRef}>
       <div className="hero-glow" aria-hidden="true"></div>
       <div className="hero-inner">
-        {/* left column */}
         <div className="hero-text">
           <div className="hero-badge">
             <span className="hero-dot"></span>
@@ -64,22 +134,14 @@ export default function About() {
           </div>
 
           <h1 className="hero-title">
-            <span className="line"><Word>Fullstack</Word> <Word>developer</Word></span>
-            <br />
-            <span className="line">
-              <Word>passionné</Word> <Word>par</Word> <Word>le</Word> <Word accent>web</Word>.
-            </span>
+            <Words text="Ce qu'on ne voit pas tient le reste." accentFrom={5} />
           </h1>
 
           <div className="hero-bio">
             <p>
-              Hello, je suis <strong>Romain Danizel</strong>, développeur fullstack. Passionné par le développement web et le cinéma, je suis actuellement à la recherche d'un poste de développeur fullstack.
-            </p>
-            <p>
-              J'ai débuté ma carrière de <strong>développeur web</strong> en 2019. J'ai travaillé sur plusieurs projets, notamment une application de gestion des données des employés au sein d'une équipe de développeurs, ainsi qu'un site e-commerce pour la vente de produits en ligne.
-            </p>
-            <p>
-              Plutôt orienté <strong>back-end</strong> (NextJS, Express, Mongodb), je me suis aussi spécialisé côté <strong>front-end</strong> avec React et Wordpress pour construire des applications web de A à Z. Toujours curieux de nouvelles technologies et de nouveaux défis.
+              <strong>Romain Danizel</strong>, développeur fullstack depuis 2019, plutôt côté
+              backend (Next.js, Express, MongoDB). Je soigne ce qui ne se voit pas : validation,
+              authentification, cas limites. Comme au cinéma, c'est le hors-champ qui fait tenir le plan.
             </p>
           </div>
 
@@ -110,8 +172,25 @@ export default function About() {
             <img src={profil} alt="Portrait de Romain Danizel" className="profile-image" />
           </div>
 
-          <div className="floating-chip chip-1">⚛ React</div>
-          <div className="floating-chip chip-2">▲ Next.js</div>
+          {TECH_CHIPS.map((chip, i) => {
+            const layout = chipLayouts[i];
+            return (
+              <div
+                key={chip.label}
+                className="floating-chip"
+                style={{
+                  top: layout.top,
+                  bottom: layout.bottom,
+                  left: layout.left,
+                  right: layout.right,
+                  animationName: layout.anim,
+                  animationDuration: layout.duration,
+                }}
+              >
+                {chip.icon} {chip.label}
+              </div>
+            );
+          })}
 
           <div className="social-link">
             <a href="https://github.com/Meanzar" className="social-icon github" aria-label="GitHub Profile" target="_blank" rel="noreferrer">

@@ -86,7 +86,7 @@ export default function Home() {
 
     return (
         <div>
-            {/* SEO Metadata */}
+
             <Helmet>
                 <title>Romain Danizel - Portfolio Developer FullStack JavaScript Freelance</title>
                 <meta name="description" content="Discover my web development projects and me, showcasing my skills in JavaScript, React, Next.js, TypeScript, Mongodb. Available to work for your web projects" />
